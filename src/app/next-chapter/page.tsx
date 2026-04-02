@@ -49,27 +49,59 @@ export default function NextChapterPage() {
     <main>
       <Navigation />
 
-      {/* Hero */}
-      <section className="bg-buttery-black pt-32 pb-24 md:pt-44 md:pb-32">
-        <div className="max-w-[1440px] mx-auto px-8 md:px-20">
-          <a href="/" className="text-parchment/40 text-xs font-body tracking-wider uppercase hover:text-parchment/60 transition-colors">
+      {/* Cinematic Hero — aspirational, forward-looking */}
+      <section className="relative h-[70vh] min-h-[500px] flex flex-col justify-end overflow-hidden">
+        {/* Background — Northern Rivers landscape (same as home but different treatment) */}
+        <div
+          className="absolute inset-0 bg-cover bg-bottom"
+          style={{ backgroundImage: 'url(/brand/hero-landscape.png)' }}
+        />
+        {/* Gradient — reversed: transparent left, heavier right for future-facing feel */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background: 'linear-gradient(135deg, rgba(10,10,9,0.3) 0%, rgba(10,10,9,0.6) 40%, rgba(10,10,9,0.9) 80%, rgba(10,10,9,0.95) 100%)',
+          }}
+        />
+        {/* Gold-tinted atmosphere for aspiration */}
+        <div className="absolute inset-0" style={{
+          background: 'radial-gradient(ellipse at 70% 70%, rgba(196,163,90,0.08) 0%, transparent 60%)',
+        }} />
+        {/* Bottom vignette */}
+        <div className="absolute inset-0" style={{
+          background: 'linear-gradient(to top, rgba(10,10,9,0.9) 0%, transparent 40%)',
+        }} />
+
+        <div className="relative z-10 max-w-[1440px] mx-auto w-full px-8 md:px-20 pb-16 md:pb-24 pt-32">
+          <a href="/" className="text-parchment/40 text-xs font-body tracking-wider uppercase hover:text-parchment/60 transition-colors mb-12 inline-block">
             ← Back to Home
           </a>
-          <div className="mt-12 max-w-4xl">
-            <p className="text-teal text-xs font-body tracking-[0.25em] uppercase mb-4">
+          <div className="max-w-2xl md:ml-auto md:mr-0">
+            <p className="text-[#C4A35A] text-[10px] md:text-xs font-body tracking-[0.4em] uppercase mb-5">
               The Next Chapter
             </p>
-            <h1 className="font-heading text-5xl md:text-7xl lg:text-8xl font-bold text-parchment leading-[0.95] tracking-tight mb-8">
+            <h1 className="font-heading text-5xl md:text-7xl lg:text-[100px] font-bold italic text-parchment leading-[1.05] tracking-tight mb-6">
               Building the<br />
               Future of<br />
               Recovery
             </h1>
-            <p className="text-parchment/60 text-lg md:text-xl font-body font-light max-w-2xl leading-relaxed">
+            <p className="text-parchment/50 text-lg md:text-xl font-body font-light max-w-xl leading-relaxed">
               For over 50 years, The Buttery has transformed lives from a converted butter factory.
-              Now it&apos;s time to build something that matches the scale of the work — and the people
-              who do it.
+              Now it&apos;s time to build something that matches the scale of the work.
             </p>
           </div>
+        </div>
+
+        {/* Floating — left side quote (reversed from other pages) */}
+        <div className="hidden lg:block absolute left-20 bottom-28 z-10 max-w-xs">
+          <p className="font-heading text-xl italic text-parchment/[0.08] leading-relaxed">
+            &ldquo;In a silvertop<br />to her door&rdquo;
+          </p>
+        </div>
+
+        {/* Scroll indicator */}
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10">
+          <div className="w-px h-10 bg-gradient-to-b from-transparent to-parchment/20 animate-pulse" />
         </div>
       </section>
 
@@ -109,9 +141,14 @@ export default function NextChapterPage() {
         </div>
       </section>
 
-      {/* The Vision */}
-      <section className="bg-charcoal py-24 md:py-32">
-        <div className="max-w-[1440px] mx-auto px-8 md:px-20">
+      {/* The Vision — with iron texture */}
+      <section className="relative bg-charcoal py-24 md:py-32 overflow-hidden">
+        {/* Corrugated iron texture — the factory heritage */}
+        <div
+          className="absolute inset-0 opacity-[0.05] mix-blend-overlay"
+          style={{ backgroundImage: 'url(/brand/texture-iron.png)', backgroundSize: '300px' }}
+        />
+        <div className="relative z-10 max-w-[1440px] mx-auto px-8 md:px-20">
           <ScrollReveal>
             <div className="text-center mb-16">
               <p className="text-teal text-xs font-body tracking-[0.25em] uppercase mb-3">

@@ -81,18 +81,48 @@ export default function ImpactPage() {
     <main className="bg-parchment min-h-screen">
       <Navigation />
 
-      {/* Hero */}
-      <section className="bg-buttery-black pt-32 pb-20 md:pt-40 md:pb-28">
-        <div className="max-w-[1440px] mx-auto px-8 md:px-20">
-          <p className="text-teal text-[11px] font-body font-medium tracking-[0.3em] uppercase mb-6">
-            The Impact
-          </p>
-          <h1 className="font-heading text-4xl md:text-6xl lg:text-7xl text-parchment font-bold leading-[1.1] max-w-4xl">
-            What Recovery<br />Looks Like
-          </h1>
-          <p className="text-parchment/60 font-body text-lg md:text-xl mt-8 max-w-2xl leading-relaxed">
-            Fifty years of evidence. Thousands of lives rebuilt. A model the research keeps validating.
-          </p>
+      {/* Cinematic Hero — Safe Haven / flood response */}
+      <section className="relative h-[60vh] min-h-[450px] flex flex-col justify-end overflow-hidden">
+        {/* Background — Safe Haven hub */}
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: 'url(/brand/hero-safehaven.png)' }}
+        />
+        {/* Gradient overlay — heavier for readability over busy photo */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background: 'linear-gradient(to right, rgba(10,10,9,0.95) 0%, rgba(10,10,9,0.82) 35%, rgba(10,10,9,0.55) 65%, rgba(10,10,9,0.35) 100%)',
+          }}
+        />
+        {/* Bottom vignette for text */}
+        <div className="absolute inset-0" style={{
+          background: 'linear-gradient(to top, rgba(10,10,9,0.9) 0%, transparent 40%)',
+        }} />
+        {/* Subtle teal tint in bottom-left corner */}
+        <div className="absolute inset-0" style={{
+          background: 'radial-gradient(ellipse at 10% 90%, rgba(0,146,185,0.08) 0%, transparent 50%)',
+        }} />
+
+        <div className="relative z-10 max-w-[1440px] mx-auto w-full px-8 md:px-20 pb-16 md:pb-24 pt-32">
+          <div className="max-w-2xl">
+            <p className="text-teal text-[10px] md:text-xs font-body tracking-[0.4em] uppercase mb-5">
+              The Impact
+            </p>
+            <h1 className="font-heading text-5xl md:text-7xl lg:text-[100px] font-bold italic text-parchment leading-[1.05] tracking-tight mb-6">
+              What Recovery<br />Looks Like
+            </h1>
+            <p className="text-parchment/50 text-lg md:text-xl font-body font-light max-w-xl leading-relaxed">
+              Fifty years of evidence. Thousands of lives rebuilt.
+              A model the research keeps validating.
+            </p>
+          </div>
+        </div>
+
+        {/* Floating stat — right side */}
+        <div className="hidden lg:block absolute right-20 bottom-24 z-10">
+          <p className="font-heading text-6xl font-bold text-parchment/[0.07] leading-none">10,000+</p>
+          <p className="text-parchment/[0.07] text-xs font-body tracking-widest uppercase mt-1 text-right">lives rebuilt</p>
         </div>
       </section>
 
@@ -269,14 +299,21 @@ export default function ImpactPage() {
         </div>
       </section>
 
-      {/* Safe Haven */}
-      <section className="bg-[#4A6FA5] py-20 md:py-28">
-        <div className="max-w-[1440px] mx-auto px-8 md:px-20">
+      {/* Safe Haven — cinematic with flood imagery */}
+      <section className="relative bg-[#4A6FA5] py-20 md:py-28 overflow-hidden">
+        {/* Flood volunteers background */}
+        <div
+          className="absolute inset-0 bg-cover bg-center opacity-20"
+          style={{ backgroundImage: 'url(/brand/hero-flood-volunteers.png)' }}
+        />
+        <div className="absolute inset-0 bg-[#4A6FA5]/80" />
+
+        <div className="relative z-10 max-w-[1440px] mx-auto px-8 md:px-20">
           <ScrollReveal>
             <p className="text-white/60 text-[11px] font-body font-medium tracking-[0.3em] uppercase mb-4">
               Flood Response 2022–2025
             </p>
-            <h2 className="font-heading text-3xl md:text-5xl text-white font-bold mb-6 max-w-3xl">
+            <h2 className="font-heading text-3xl md:text-5xl text-white font-bold italic mb-6 max-w-3xl">
               Safe Haven: When the Water Rose, So Did the Need
             </h2>
             <p className="text-white/70 font-body text-lg max-w-2xl mb-12 leading-relaxed">

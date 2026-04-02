@@ -92,22 +92,45 @@ export default function VoicesPage() {
     <main className="bg-parchment">
       <Navigation />
 
-      {/* Hero */}
-      <section className="bg-buttery-black pt-32 pb-20 md:pt-40 md:pb-28">
-        <div className="max-w-[1440px] mx-auto px-8 md:px-20">
-          <ScrollReveal>
-            <p className="text-teal text-xs font-body tracking-[0.25em] uppercase mb-4">
+      {/* Cinematic Hero — community/people */}
+      <section className="relative h-[60vh] min-h-[450px] flex flex-col justify-end overflow-hidden">
+        {/* Background — community photo */}
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: 'url(/brand/hero-community.jpg)' }}
+        />
+        {/* Gradient overlay */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background: 'linear-gradient(to right, rgba(10,10,9,0.92) 0%, rgba(10,10,9,0.75) 40%, rgba(10,10,9,0.45) 70%, rgba(10,10,9,0.25) 100%)',
+          }}
+        />
+        {/* Bottom vignette */}
+        <div className="absolute inset-0" style={{
+          background: 'linear-gradient(to top, rgba(10,10,9,0.85) 0%, transparent 35%)',
+        }} />
+
+        <div className="relative z-10 max-w-[1440px] mx-auto w-full px-8 md:px-20 pb-16 md:pb-24 pt-32">
+          <div className="max-w-2xl">
+            <p className="text-teal text-[10px] md:text-xs font-body tracking-[0.4em] uppercase mb-5">
               Voices
             </p>
-            <h1 className="font-heading text-5xl md:text-7xl font-bold text-parchment leading-tight mb-6">
-              Every Story Matters
+            <h1 className="font-heading text-5xl md:text-7xl lg:text-[100px] font-bold italic text-parchment leading-[1.05] tracking-tight mb-6">
+              Every Story<br />Matters
             </h1>
-            <p className="text-parchment/60 text-lg md:text-xl font-body font-light leading-relaxed max-w-2xl">
-              We are collecting stories from staff, alumni, residents, and the wider community
-              — capturing the human experience of recovery, resilience, and renewal at
-              The Buttery.
+            <p className="text-parchment/50 text-lg md:text-xl font-body font-light max-w-xl leading-relaxed">
+              Staff, alumni, residents, and community — capturing the human
+              experience of recovery, resilience, and renewal.
             </p>
-          </ScrollReveal>
+          </div>
+        </div>
+
+        {/* Floating quote — right side */}
+        <div className="hidden lg:block absolute right-16 bottom-24 z-10 max-w-xs">
+          <p className="font-heading text-xl italic text-parchment/10 leading-relaxed text-right">
+            &ldquo;You couldn&apos;t tell who was staff<br />and who was a resident&rdquo;
+          </p>
         </div>
       </section>
 

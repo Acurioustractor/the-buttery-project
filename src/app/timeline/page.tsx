@@ -49,38 +49,57 @@ export default function TimelinePage() {
     <main className="bg-parchment min-h-screen">
       <Navigation />
 
-      {/* Hero Section */}
-      <section className="relative bg-buttery-black pt-32 pb-20 overflow-hidden">
-        {/* Subtle texture overlay */}
-        <div className="absolute inset-0 opacity-5" style={{
-          backgroundImage: 'radial-gradient(circle at 25% 50%, rgba(255,255,255,0.1) 0%, transparent 50%), radial-gradient(circle at 75% 50%, rgba(255,255,255,0.05) 0%, transparent 50%)'
+      {/* Cinematic Hero */}
+      <section className="relative h-[70vh] min-h-[500px] flex flex-col justify-end overflow-hidden">
+        {/* Background — Will Buttery / historical building */}
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: 'url(/brand/hero-will-buttery.jpeg)' }}
+        />
+        {/* Aged paper texture overlay */}
+        <div
+          className="absolute inset-0 opacity-[0.08] mix-blend-multiply"
+          style={{ backgroundImage: 'url(/brand/texture-paper.png)', backgroundSize: '400px' }}
+        />
+        {/* Gradient overlay — heavy left, transparent right */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background: 'linear-gradient(to right, rgba(10,10,9,0.95) 0%, rgba(10,10,9,0.8) 40%, rgba(10,10,9,0.5) 70%, rgba(10,10,9,0.3) 100%)',
+          }}
+        />
+        {/* Bottom vignette */}
+        <div className="absolute inset-0" style={{
+          background: 'linear-gradient(to top, rgba(10,10,9,0.9) 0%, transparent 40%)',
         }} />
 
-        <div className="relative max-w-[1440px] mx-auto px-8 md:px-20">
+        <div className="relative z-10 max-w-[1440px] mx-auto w-full px-8 md:px-20 pb-16 md:pb-24 pt-32">
           <a
             href="/"
-            className="inline-flex items-center gap-2 text-parchment/50 text-sm font-body tracking-wide uppercase hover:text-parchment/80 transition-colors mb-12"
+            className="inline-flex items-center gap-2 text-parchment/40 text-xs font-body tracking-wider uppercase hover:text-parchment/60 transition-colors mb-12"
           >
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="rotate-180">
-              <path d="M6 3L11 8L6 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-            Back to Home
+            ← Back to Home
           </a>
 
-          <h1 className="font-heading text-5xl md:text-7xl lg:text-8xl text-parchment tracking-tight leading-[0.9] mb-6">
-            The Full Story
-          </h1>
-          <p className="font-body text-parchment/60 text-lg md:text-xl max-w-2xl leading-relaxed">
-            From butter factory to beacon of recovery. Over a century of transformation,
-            resilience, and the quiet work of saving lives.
-          </p>
-
-          {/* Year span */}
-          <div className="mt-12 flex items-center gap-6">
-            <span className="font-heading text-3xl text-parchment/30">1912</span>
-            <div className="flex-1 h-px bg-gradient-to-r from-parchment/30 via-parchment/10 to-transparent max-w-xs" />
-            <span className="font-heading text-3xl text-parchment/30">Present</span>
+          <div className="max-w-2xl">
+            <p className="text-teal text-[10px] md:text-xs font-body tracking-[0.4em] uppercase mb-5">
+              1912 — Present
+            </p>
+            <h1 className="font-heading text-5xl md:text-7xl lg:text-[100px] font-bold italic text-parchment leading-[1.05] tracking-tight mb-6">
+              The Full<br />Story
+            </h1>
+            <p className="font-body text-parchment/50 text-lg md:text-xl max-w-xl leading-relaxed">
+              From butter factory to beacon of recovery. Over a century of transformation,
+              resilience, and the quiet work of saving lives.
+            </p>
           </div>
+        </div>
+
+        {/* Floating year markers — right side */}
+        <div className="hidden lg:flex absolute right-20 bottom-20 z-10 items-center gap-6">
+          <span className="font-heading text-2xl text-parchment/15 italic">1912</span>
+          <div className="w-24 h-px bg-gradient-to-r from-parchment/20 to-transparent" />
+          <span className="font-heading text-2xl text-parchment/15 italic">Present</span>
         </div>
       </section>
 
@@ -271,18 +290,31 @@ export default function TimelinePage() {
         </div>
       </section>
 
-      {/* Footer CTA */}
-      <section className="bg-buttery-black py-20">
-        <div className="max-w-[1440px] mx-auto px-8 md:px-20 text-center">
-          <h2 className="font-heading text-3xl md:text-4xl text-parchment mb-4">
+      {/* Footer CTA — cinematic with texture */}
+      <section className="relative bg-buttery-black py-24 md:py-32 overflow-hidden">
+        {/* Paper texture */}
+        <div
+          className="absolute inset-0 opacity-[0.03]"
+          style={{ backgroundImage: 'url(/brand/texture-paper.png)', backgroundSize: '400px' }}
+        />
+        {/* Warm glow */}
+        <div className="absolute inset-0" style={{
+          background: 'radial-gradient(ellipse at 50% 80%, rgba(0,146,185,0.06) 0%, transparent 60%)',
+        }} />
+
+        <div className="relative z-10 max-w-[1440px] mx-auto px-8 md:px-20 text-center">
+          <p className="font-heading text-lg italic text-parchment/20 mb-8">
+            &ldquo;He came to her door&rdquo;
+          </p>
+          <h2 className="font-heading text-3xl md:text-5xl italic text-parchment mb-4">
             The story continues.
           </h2>
-          <p className="font-body text-parchment/50 text-lg mb-10 max-w-xl mx-auto">
+          <p className="font-body text-parchment/40 text-lg mb-10 max-w-xl mx-auto">
             Over 50 years of saving lives. Help write the next chapter.
           </p>
           <a
-            href="/#join"
-            className="inline-block bg-teal text-parchment font-body text-sm tracking-widest uppercase px-10 py-4 hover:bg-teal/90 transition-colors"
+            href="/next-chapter"
+            className="inline-block border border-parchment/30 text-parchment text-[11px] font-body tracking-[0.2em] uppercase px-10 py-4 hover:bg-parchment/10 transition-all duration-300"
           >
             Join the Build
           </a>
