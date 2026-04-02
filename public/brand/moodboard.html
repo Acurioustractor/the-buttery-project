@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Buttery — Design Direction Moodboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0A0A09; color: #F5F2E9; font-family: 'Inter', sans-serif; }
+
+.section-label {
+  font-size: 11px; letter-spacing: 5px; text-transform: uppercase;
+  color: #7D6B3D; margin-bottom: 12px;
+}
+.section-title {
+  font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700;
+  color: #F5F2E9; margin-bottom: 8px;
+}
+.section-desc {
+  font-size: 13px; color: #8C8782; line-height: 1.6; max-width: 600px;
+}
+.divider { height: 1px; background: #F5F2E915; margin: 60px 0; }
+
+/* === BRAND SECTION === */
+.brand-section { max-width: 1200px; margin: 0 auto; padding: 60px 40px; }
+
+/* Swatches */
+.swatch-row { display: flex; gap: 12px; margin-top: 20px; }
+.swatch {
+  flex: 1; height: 80px; position: relative; display: flex;
+  align-items: flex-end; padding: 8px 12px;
+}
+.swatch-name { font-size: 11px; font-weight: 500; color: #F5F2E9; }
+.swatch-hex { font-size: 9px; color: #F5F2E966; margin-top: 2px; }
+.swatch.light .swatch-name, .swatch.light .swatch-hex { color: #1C1A19; }
+
+/* Textures */
+.texture-row { display: flex; gap: 16px; margin-top: 20px; }
+.texture-card { flex: 1; position: relative; overflow: hidden; }
+.texture-card img { width: 100%; height: 200px; object-fit: cover; display: block; }
+.texture-card .caption {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 12px; background: linear-gradient(transparent, #0A0A09CC);
+  font-size: 10px; color: #F5F2E9AA; letter-spacing: 2px; text-transform: uppercase;
+}
+
+/* Typography */
+.type-row { display: flex; gap: 40px; margin-top: 24px; align-items: flex-end; }
+.type-sample { flex: 1; }
+.type-label { font-size: 9px; color: #7D6B3D; letter-spacing: 2px; text-transform: uppercase; margin-top: 8px; }
+
+/* === VARIANT HEROES === */
+.variants { max-width: 1400px; margin: 0 auto; padding: 0 40px 80px; }
+.variant {
+  position: relative; width: 100%; height: 700px; overflow: hidden;
+  margin-bottom: 80px;
+}
+.variant-tag {
+  position: absolute; top: 20px; right: 20px; z-index: 20;
+  background: #0092B9; color: #F5F2E9; font-size: 10px;
+  letter-spacing: 3px; text-transform: uppercase; padding: 8px 16px;
+}
+.variant img.bg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover;
+}
+
+/* Variant A */
+.va .overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, #0A0A09FF 0%, #0A0A09CC 40%, #0A0A0944 100%);
+}
+.va .content { position: relative; z-index: 10; padding: 60px 80px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; }
+.va .ghost-year {
+  position: absolute; top: -60px; right: 40px; z-index: 5;
+  font-family: 'Playfair Display', serif; font-size: 320px; font-weight: 900;
+  color: #F5F2E906; line-height: 1;
+}
+.va h1 {
+  font-family: 'Playfair Display', serif; font-size: 140px; font-weight: 900;
+  line-height: 0.85; letter-spacing: -4px; margin-bottom: 30px;
+}
+.va .teal-line { width: 60px; height: 3px; background: #0092B9; margin-bottom: 20px; }
+.va .subtitle { font-size: 17px; font-weight: 300; color: #F5F2E9AA; line-height: 1.6; margin-bottom: 30px; }
+.va .cta {
+  display: inline-block; background: #0092B9; color: #F5F2E9;
+  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  padding: 14px 32px; text-decoration: none;
+}
+.va .logo { position: absolute; top: 50px; left: 80px; z-index: 10; height: 24px; }
+
+/* Variant B */
+.vb .overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to right, #0A0A09EE 0%, #0A0A0988 35%, #0A0A0922 60%, transparent 100%);
+}
+.vb .content { position: relative; z-index: 10; padding: 0 80px; height: 100%; display: flex; flex-direction: column; justify-content: center; max-width: 700px; }
+.vb .doc-label { font-size: 10px; letter-spacing: 5px; color: #0092B9; text-transform: uppercase; margin-bottom: 16px; }
+.vb h1 {
+  font-family: 'Playfair Display', serif; font-size: 76px; font-weight: 700;
+  font-style: italic; line-height: 1.05; margin-bottom: 30px;
+}
+.vb .lyrics {
+  font-family: 'Playfair Display', serif; font-size: 18px; font-style: italic;
+  color: #F5F2E955; line-height: 1.7; margin-bottom: 16px;
+}
+.vb .attr { font-size: 10px; color: #F5F2E933; letter-spacing: 2px; margin-bottom: 30px; }
+.vb .cta {
+  display: inline-block; border: 1px solid #F5F2E933; color: #F5F2E9;
+  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  padding: 14px 32px; text-decoration: none;
+}
+.vb .clip {
+  position: absolute; right: 120px; bottom: 100px; z-index: 10;
+  background: #F0EBD8; padding: 14px 20px; transform: rotate(-3deg);
+  box-shadow: 4px 4px 20px rgba(0,0,0,0.5); max-width: 240px;
+}
+.vb .clip h3 { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: #2A2520; line-height: 1.2; }
+.vb .clip .src { font-size: 8px; color: #2A252066; letter-spacing: 1px; text-transform: uppercase; margin-top: 6px; }
+.vb .logo { position: absolute; top: 50px; left: 80px; z-index: 10; height: 24px; }
+
+/* Variant C */
+.vc { background: #0A0A09; }
+.vc .paper-bg {
+  position: absolute; inset: 0; opacity: 0.04;
+  background-image: url('/brand/texture-paper.png');
+  background-size: cover;
+}
+.vc .content { position: relative; z-index: 10; padding: 50px 80px; height: 100%; }
+.vc .logo { height: 24px; margin-bottom: 100px; display: block; }
+.vc .scrap-label { font-size: 10px; letter-spacing: 5px; color: #7D6B3D; text-transform: uppercase; margin-bottom: 8px; }
+.vc h1 {
+  font-family: 'Playfair Display', serif; font-size: 120px; font-weight: 900;
+  line-height: 0.9; letter-spacing: -3px; margin-bottom: 30px;
+}
+.vc .subtitle { font-size: 15px; font-weight: 300; color: #F5F2E977; line-height: 1.6; max-width: 320px; margin-bottom: 40px; }
+.vc .lyric-line { font-family: 'Playfair Display', serif; font-size: 26px; font-style: italic; color: #0092B9; }
+
+/* Polaroid photos */
+.polaroid {
+  position: absolute; z-index: 8; background: #F5F2E9; padding: 8px 8px 30px;
+  box-shadow: 4px 6px 24px rgba(0,0,0,0.6);
+}
+.polaroid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.polaroid .caption-text {
+  position: absolute; bottom: 6px; left: 12px;
+  font-family: 'Special Elite', monospace; font-size: 10px; color: #2A252088;
+}
+.clip-overlay {
+  position: absolute; z-index: 12; background: #F0EBD8;
+  padding: 10px 14px; box-shadow: 3px 4px 16px rgba(0,0,0,0.5);
+}
+.clip-overlay h4 { font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700; color: #2A2520; line-height: 1.2; }
+.clip-overlay .src { font-size: 7px; color: #2A252055; letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+
+/* Scrapbook elements */
+.vc .photo-cluster {
+  position: absolute; right: 40px; top: 40px; width: 650px; height: 620px;
+}
+
+/* === ELEMENTS SHOWCASE === */
+.elements { max-width: 1200px; margin: 0 auto; padding: 0 40px 80px; }
+.elements-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 24px; }
+.element-card {
+  background: #1C1A19; padding: 32px; min-height: 220px;
+  display: flex; flex-direction: column; justify-content: flex-end;
+}
+.element-card .label { font-size: 9px; color: #7D6B3D; letter-spacing: 2px; text-transform: uppercase; margin-top: 16px; }
+</style>
+</head>
+<body>
+
+<!-- ============================================ -->
+<!-- BRAND FOUNDATIONS -->
+<!-- ============================================ -->
+<div class="brand-section">
+  <p class="section-label">The Buttery — Design Direction</p>
+  <h2 class="section-title">Brand Moodboard</h2>
+  <p class="section-desc">Three directions for the scrapbook & documentary site. Real textures, real photos, real typography. Pick one, we refine, then we build.</p>
+
+  <div class="divider"></div>
+
+  <!-- Colours -->
+  <p class="section-label">Colour Palette</p>
+  <div class="swatch-row">
+    <div class="swatch" style="background:#0092B9"><div><div class="swatch-name">Buttery Teal</div><div class="swatch-hex">#0092B9</div></div></div>
+    <div class="swatch light" style="background:#F5F2E9"><div><div class="swatch-name">Parchment</div><div class="swatch-hex">#F5F2E9</div></div></div>
+    <div class="swatch" style="background:#1C1A19;border:1px solid #333"><div><div class="swatch-name">Buttery Black</div><div class="swatch-hex">#1C1A19</div></div></div>
+    <div class="swatch" style="background:#2D2926"><div><div class="swatch-name">Charcoal</div><div class="swatch-hex">#2D2926</div></div></div>
+    <div class="swatch" style="background:#7D6B3D"><div><div class="swatch-name">Heritage Gold</div><div class="swatch-hex">#7D6B3D</div></div></div>
+    <div class="swatch" style="background:#8B7355"><div><div class="swatch-name">Rust</div><div class="swatch-hex">#8B7355</div></div></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Textures -->
+  <p class="section-label">Textures — Generated with Gemini</p>
+  <div class="texture-row">
+    <div class="texture-card">
+      <img src="/brand/texture-iron.png" alt="Corrugated iron">
+      <div class="caption">Corrugated Iron — The Factory</div>
+    </div>
+    <div class="texture-card">
+      <img src="/brand/texture-paper.png" alt="Aged paper">
+      <div class="caption">Aged Paper — The Archive</div>
+    </div>
+    <div class="texture-card">
+      <img src="/brand/hero-landscape.png" alt="Northern Rivers">
+      <div class="caption">Northern Rivers Hinterland — The Place</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Typography -->
+  <p class="section-label">Typography</p>
+  <div class="type-row">
+    <div class="type-sample">
+      <p style="font-family:'Playfair Display',serif;font-size:48px;font-weight:900;line-height:1">To Their Door</p>
+      <p class="type-label">Playfair Display 900 — Display headlines</p>
+    </div>
+    <div class="type-sample">
+      <p style="font-family:'Playfair Display',serif;font-size:32px;font-weight:400;font-style:italic;line-height:1.2;color:#F5F2E9CC">"stayed about a year"</p>
+      <p class="type-label">Playfair Display Italic — Lyrics, quotes</p>
+    </div>
+    <div class="type-sample">
+      <p style="font-family:'Inter',sans-serif;font-size:15px;font-weight:300;line-height:1.6;color:#F5F2E9AA">The Buttery has provided critical interventions to over 10,000 residential participants.</p>
+      <p class="type-label">Inter 300 — Body copy</p>
+    </div>
+  </div>
+  <div style="margin-top:24px">
+    <div class="type-sample">
+      <p style="font-family:'Special Elite',monospace;font-size:20px;color:#F0EBD8">NORCO BUTTER FACTORY CLOSES — PRODUCTION CENTRALISED</p>
+      <p class="type-label">Special Elite — Newspaper clipping headlines</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Real logo -->
+  <p class="section-label">Logo</p>
+  <div style="background:#1C1A19;padding:40px;display:inline-block;margin-top:12px">
+    <img src="/brand/logo-white.png" alt="The Buttery" style="height:36px">
+  </div>
+  <div style="background:#F5F2E9;padding:40px;display:inline-block;margin-top:12px;margin-left:16px">
+    <img src="/brand/logo-white.png" alt="The Buttery" style="height:36px;filter:invert(1)">
+  </div>
+</div>
+
+<div class="divider" style="max-width:1200px;margin:0 auto 60px"></div>
+
+<!-- ============================================ -->
+<!-- VARIANT A — CORRUGATED IRON -->
+<!-- ============================================ -->
+<div class="variants">
+  <p class="section-label" style="margin-bottom:20px">Direction A — Industrial Heritage</p>
+
+  <div class="variant va">
+    <div class="variant-tag">Direction A</div>
+    <img class="bg" src="/brand/texture-iron.png" alt="">
+    <div class="overlay"></div>
+    <div class="ghost-year">1973</div>
+    <img class="logo" src="/brand/logo-white.png" alt="The Buttery">
+    <div class="content">
+      <div class="teal-line"></div>
+      <h1>TO THEIR<br>DOOR</h1>
+      <p class="subtitle">The untold story of Australia's most<br>iconic rehabilitation centre</p>
+      <a href="#" class="cta">Enter the Story</a>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ============================================ -->
+  <!-- VARIANT B — LANDSCAPE MIST -->
+  <!-- ============================================ -->
+  <p class="section-label" style="margin-bottom:20px">Direction B — Cinematic Landscape</p>
+
+  <div class="variant vb">
+    <div class="variant-tag">Direction B</div>
+    <img class="bg" src="/brand/hero-landscape.png" alt="">
+    <div class="overlay"></div>
+    <img class="logo" src="/brand/logo-white.png" alt="The Buttery">
+    <div class="content">
+      <p class="doc-label">A Documentary Experience</p>
+      <h1>Fifty years of<br>coming home</h1>
+      <p class="lyrics">"He went to the Buttery, stayed about a year.<br>Then he wrote a letter, said I want to see you.<br>She thought he sounded better,<br>she sent him up the fare."</p>
+      <p class="attr">— Paul Kelly, 1987</p>
+      <a href="#" class="cta">Begin the Journey</a>
+    </div>
+    <div class="clip" style="transform:rotate(-3deg)">
+      <h3>BUTTERY: 50 YEARS<br>OF SAVING LIVES</h3>
+      <div class="src">Bangalow Herald, Sept 2023</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ============================================ -->
+  <!-- VARIANT C — SCRAPBOOK COLLAGE -->
+  <!-- ============================================ -->
+  <p class="section-label" style="margin-bottom:20px">Direction C — Scrapbook Collage</p>
+
+  <div class="variant vc">
+    <div class="variant-tag">Direction C</div>
+    <div class="paper-bg"></div>
+    <div class="content">
+      <img class="logo" src="/brand/logo-white.png" alt="The Buttery">
+      <p class="scrap-label">The Scrapbook</p>
+      <h1>To Their<br>Door</h1>
+      <p class="subtitle">Every photo. Every voice. Every clipping. The living history of The Buttery.</p>
+      <p class="lyric-line">"stayed about a year"</p>
+    </div>
+
+    <!-- Polaroid photos scattered -->
+    <div class="photo-cluster">
+      <div class="polaroid" style="right:140px;top:30px;width:280px;height:210px;transform:rotate(3deg)">
+        <img src="https://images.squarespace-cdn.com/content/v1/683fb6bf90b6482602936580/290b84f4-a84f-4690-aac5-54f3ae6aea0c/Buttery+Images-12.jpg" alt="The Buttery building">
+        <span class="caption-text">Binna Burra, 2023</span>
+      </div>
+      <div class="polaroid" style="right:20px;top:220px;width:240px;height:180px;transform:rotate(-4deg)">
+        <img src="https://yvnuayzslukamizrlhwb.supabase.co/storage/v1/object/public/avatars/storytellers/paul-kelly.jpg" alt="Paul Kelly">
+        <span class="caption-text">Paul Kelly</span>
+      </div>
+      <div class="polaroid" style="right:300px;top:260px;width:220px;height:280px;transform:rotate(2deg)">
+        <img src="https://yvnuayzslukamizrlhwb.supabase.co/storage/v1/object/public/media/buttery/counterculture/news_bangalow-herald-50-years_John-McKnight.jpg" alt="John McKnight">
+        <span class="caption-text">Rev. John McKnight, 1973</span>
+      </div>
+
+      <!-- Clipping overlays -->
+      <div class="clip-overlay" style="right:50px;top:430px;transform:rotate(5deg);max-width:200px">
+        <h4>CHURCH ARMY OFFICER OPENS REFUGE IN OLD FACTORY</h4>
+        <div class="src">Northern Rivers, 1973</div>
+      </div>
+      <div class="clip-overlay" style="right:340px;top:530px;transform:rotate(-2deg);max-width:180px">
+        <h4>#14 AUSTRALIAN SINGLES CHART</h4>
+        <div class="src">ARIA, 1987</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SCRAPBOOK ELEMENTS -->
+<!-- ============================================ -->
+<div class="elements">
+  <p class="section-label">Scrapbook Elements — Building Blocks</p>
+  <p class="section-desc" style="margin-bottom:8px">These elements layer together across every page. The scrapbook feel comes from mixing them — photos at angles, clippings dropping in, quotes floating, stats punching through.</p>
+
+  <div class="elements-grid">
+    <!-- Newspaper clipping -->
+    <div class="element-card" style="position:relative">
+      <div style="background:#F0EBD8;padding:12px 16px;transform:rotate(-2deg);max-width:260px;box-shadow:3px 4px 16px rgba(0,0,0,0.4)">
+        <p style="font-family:'Special Elite',monospace;font-size:16px;font-weight:bold;color:#2A2520;line-height:1.2">CATASTROPHIC FLOODS DEVASTATE NORTHERN RIVERS</p>
+        <p style="font-size:8px;color:#2A252066;letter-spacing:1px;text-transform:uppercase;margin-top:4px">Feb–Mar 2022</p>
+      </div>
+      <p class="label">Newspaper Clipping</p>
+    </div>
+
+    <!-- Voice quote -->
+    <div class="element-card">
+      <div style="padding-left:16px;border-left:3px solid #0092B9">
+        <p style="font-family:'Playfair Display',serif;font-size:18px;font-style:italic;line-height:1.5;color:#F5F2E9">"People are good at heart. I've never met a bad person."</p>
+        <p style="font-size:9px;color:#0092B9;letter-spacing:2px;text-transform:uppercase;margin-top:8px">Annalise Mavay</p>
+      </div>
+      <p class="label">Voice Quote</p>
+    </div>
+
+    <!-- Stat -->
+    <div class="element-card">
+      <p style="font-family:'Playfair Display',serif;font-size:64px;font-weight:900;color:#0092B9;line-height:1">76%</p>
+      <p style="font-size:9px;color:#F5F2E9AA;letter-spacing:2px;text-transform:uppercase;margin-top:4px">Completion Rate</p>
+      <p class="label">Stat Flash</p>
+    </div>
+
+    <!-- Polaroid -->
+    <div class="element-card" style="position:relative;overflow:visible">
+      <div style="background:#F5F2E9;padding:6px 6px 24px;width:160px;transform:rotate(-3deg);box-shadow:3px 4px 16px rgba(0,0,0,0.4)">
+        <img src="https://yvnuayzslukamizrlhwb.supabase.co/storage/v1/object/public/avatars/storytellers/annalise-mavay.jpg" style="width:100%;height:120px;object-fit:cover;object-position:top">
+        <p style="font-family:'Special Elite',monospace;font-size:9px;color:#2A252077;margin-top:6px;padding:0 4px">Annalise, The Buttery</p>
+      </div>
+      <p class="label">Polaroid Photo</p>
+    </div>
+
+    <!-- Lyric overlay -->
+    <div class="element-card">
+      <p style="font-family:'Playfair Display',serif;font-size:36px;font-style:italic;font-weight:700;color:#F5F2E9;line-height:1.1;text-shadow:0 2px 30px rgba(0,0,0,0.5)">"to her door"</p>
+      <p class="label">Lyric Overlay</p>
+    </div>
+
+    <!-- Era marker -->
+    <div class="element-card">
+      <p style="font-family:'Playfair Display',serif;font-size:80px;font-weight:900;color:#F5F2E90A;line-height:1;position:absolute;top:20px;right:20px">1973</p>
+      <div>
+        <p style="font-size:9px;color:#7D6B3D;letter-spacing:3px;text-transform:uppercase;margin-bottom:4px">The Churn</p>
+        <p style="font-size:12px;color:#F5F2E9AA">1973 – 1979</p>
+      </div>
+      <p class="label">Era Marker</p>
+    </div>
+  </div>
+</div>
+
+<!-- Bespoke icons -->
+<div class="elements" style="padding-top:0">
+  <p class="section-label">Bespoke Illustrations — Generated with Gemini</p>
+  <div style="display:flex;gap:24px;margin-top:16px">
+    <div style="flex:1;background:#1C1A19;padding:24px;text-align:center">
+      <img src="/brand/icon-facilities.png" style="width:80px;height:80px;opacity:0.7;margin-bottom:12px">
+      <p style="font-size:10px;color:#8C8782">Facilities</p>
+    </div>
+    <div style="flex:1;background:#1C1A19;padding:24px;text-align:center">
+      <img src="/brand/icon-residential.png" style="width:80px;height:80px;opacity:0.7;margin-bottom:12px">
+      <p style="font-size:10px;color:#8C8782">Residential</p>
+    </div>
+    <div style="flex:1;background:#1C1A19;padding:24px;text-align:center">
+      <img src="/brand/icon-research.png" style="width:80px;height:80px;opacity:0.7;margin-bottom:12px">
+      <p style="font-size:10px;color:#8C8782">Research</p>
+    </div>
+    <div style="flex:1;background:#1C1A19;padding:24px;text-align:center">
+      <img src="/brand/icon-community.png" style="width:80px;height:80px;opacity:0.7;margin-bottom:12px">
+      <p style="font-size:10px;color:#8C8782">Community</p>
+    </div>
+    <div style="flex:1;background:#1C1A19;padding:24px;text-align:center">
+      <img src="/brand/icon-storytelling.png" style="width:80px;height:80px;opacity:0.7;margin-bottom:12px">
+      <p style="font-size:10px;color:#8C8782">Storytelling</p>
+    </div>
+    <div style="flex:1;background:#1C1A19;padding:24px;text-align:center">
+      <img src="/brand/icon-climate.png" style="width:80px;height:80px;opacity:0.7;margin-bottom:12px">
+      <p style="font-size:10px;color:#8C8782">Climate</p>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

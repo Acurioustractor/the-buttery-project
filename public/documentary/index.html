@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TO THEIR DOOR — The Buttery Documentary</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --parchment: #F5F2E9;
+  --black: #0A0A09;
+  --charcoal: #1C1A19;
+  --teal: #0092B9;
+  --warm: #D4A574;
+  --gold: #C4A35A;
+}
+
+body {
+  background: var(--black);
+  color: var(--parchment);
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* === OPENING === */
+#opening {
+  position: fixed; inset: 0; z-index: 100;
+  background: var(--black);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+  cursor: pointer;
+  transition: opacity 1.5s ease;
+}
+#opening.gone { opacity: 0; pointer-events: none; }
+#opening h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+  color: var(--parchment);
+  opacity: 0.4;
+  margin-bottom: 40px;
+}
+#opening .play-btn {
+  width: 80px; height: 80px;
+  border: 2px solid var(--parchment);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0.6;
+  transition: all 0.3s;
+  animation: pulse-ring 2s ease-in-out infinite;
+}
+#opening .play-btn:hover { opacity: 1; transform: scale(1.1); }
+#opening .play-btn::after {
+  content: '';
+  width: 0; height: 0;
+  border-left: 20px solid var(--parchment);
+  border-top: 12px solid transparent;
+  border-bottom: 12px solid transparent;
+  margin-left: 5px;
+}
+@keyframes pulse-ring {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245,242,233,0.2); }
+  50% { box-shadow: 0 0 0 15px rgba(245,242,233,0); }
+}
+
+/* === STAGE === */
+#stage {
+  position: fixed; inset: 0;
+  overflow: hidden;
+}
+
+/* === PHOTO LAYERS === */
+.photo-layer {
+  position: absolute;
+  opacity: 0;
+  transition: all 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform, opacity;
+}
+.photo-layer img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: sepia(0.1) contrast(1.05);
+}
+.photo-layer.active { opacity: 1; }
+.photo-layer.ken-burns img {
+  animation: ken-burns 12s ease-in-out infinite alternate;
+}
+@keyframes ken-burns {
+  0% { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.15) translate(-2%, -1%); }
+}
+
+/* === NEWSPAPER CLIPPINGS === */
+.clipping {
+  position: absolute;
+  background: #F0EBD8;
+  padding: 12px 16px;
+  font-family: 'Special Elite', monospace;
+  color: #2A2520;
+  transform: rotate(var(--rot, 0deg));
+  opacity: 0;
+  transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 4px 4px 20px rgba(0,0,0,0.5);
+  z-index: 10;
+}
+.clipping.visible {
+  opacity: 1;
+}
+.clipping .headline {
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+.clipping .source {
+  font-size: 10px;
+  opacity: 0.5;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.clipping.big {
+  padding: 20px 28px;
+}
+.clipping.big .headline {
+  font-size: 28px;
+}
+
+/* === LYRIC OVERLAY === */
+.lyric {
+  position: absolute;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: var(--parchment);
+  opacity: 0;
+  transition: all 1.2s ease;
+  text-shadow: 0 2px 40px rgba(0,0,0,0.8);
+  z-index: 20;
+}
+.lyric.visible { opacity: 1; }
+.lyric.hero-lyric {
+  font-size: clamp(36px, 6vw, 72px);
+  font-weight: 700;
+  line-height: 1.1;
+}
+.lyric.sub-lyric {
+  font-size: clamp(20px, 3vw, 36px);
+  font-weight: 400;
+}
+
+/* === TITLE CARDS === */
+.title-card {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+  z-index: 30;
+  padding: 40px;
+}
+.title-card.visible { opacity: 1; }
+.title-card .era-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 20px;
+}
+.title-card .era-year {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(60px, 12vw, 140px);
+  font-weight: 900;
+  color: var(--parchment);
+  line-height: 0.9;
+  opacity: 0.15;
+  position: absolute;
+}
+.title-card .era-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 5vw, 64px);
+  font-weight: 700;
+  color: var(--parchment);
+  line-height: 1.1;
+}
+
+/* === QUOTE CARDS === */
+.quote-card {
+  position: absolute;
+  max-width: 500px;
+  opacity: 0;
+  transition: all 1s ease;
+  z-index: 15;
+}
+.quote-card.visible { opacity: 1; }
+.quote-card blockquote {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--parchment);
+  padding-left: 20px;
+  border-left: 3px solid var(--teal);
+}
+.quote-card cite {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-top: 12px;
+  padding-left: 20px;
+}
+
+/* === STAT FLASH === */
+.stat-flash {
+  position: absolute;
+  opacity: 0;
+  transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 15;
+  text-align: center;
+}
+.stat-flash.visible { opacity: 1; }
+.stat-flash .number {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 8vw, 96px);
+  font-weight: 900;
+  color: var(--teal);
+  line-height: 1;
+}
+.stat-flash .label {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: var(--parchment);
+  opacity: 0.6;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+
+/* === VIGNETTE === */
+#vignette {
+  position: fixed; inset: 0;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(10,10,9,0.7) 100%);
+  pointer-events: none;
+  z-index: 25;
+}
+
+/* === GRAIN === */
+#grain {
+  position: fixed; inset: 0;
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 26;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain-shift 0.5s steps(4) infinite;
+}
+@keyframes grain-shift {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-2px, 2px); }
+  50% { transform: translate(2px, -2px); }
+  75% { transform: translate(-2px, -2px); }
+  100% { transform: translate(2px, 2px); }
+}
+
+/* === PROGRESS BAR === */
+#progress {
+  position: fixed;
+  bottom: 0; left: 0;
+  height: 3px;
+  background: var(--teal);
+  z-index: 50;
+  transition: width 0.3s linear;
+}
+
+/* === AUDIO CONTROL === */
+#audio-control {
+  position: fixed;
+  bottom: 20px; right: 20px;
+  z-index: 50;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  color: var(--parchment);
+  opacity: 0.4;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+#audio-control:hover { opacity: 0.8; }
+
+/* === FINAL === */
+#finale {
+  position: fixed; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 2s ease;
+  z-index: 40;
+  background: var(--black);
+  pointer-events: none;
+  padding: 40px;
+}
+#finale.visible { opacity: 1; pointer-events: auto; }
+#finale h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 6vw, 72px);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 24px;
+}
+#finale p {
+  font-size: 16px;
+  opacity: 0.5;
+  max-width: 500px;
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+#finale a {
+  display: inline-block;
+  background: var(--teal);
+  color: var(--parchment);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 16px 40px;
+  transition: background 0.3s;
+}
+#finale a:hover { background: #007A9A; }
+</style>
+</head>
+<body>
+
+<!-- Opening -->
+<div id="opening" onclick="startFilm()">
+  <h1>The Buttery · A Documentary</h1>
+  <div class="play-btn"></div>
+</div>
+
+<!-- Stage -->
+<div id="stage"></div>
+<div id="vignette"></div>
+<div id="grain"></div>
+<div id="progress" style="width: 0%"></div>
+<div id="audio-control" onclick="toggleAudio()">♪ Audio</div>
+
+<!-- Finale -->
+<div id="finale">
+  <h2>Every recovery<br>is a homecoming</h2>
+  <p>The Buttery has been saving lives from a converted butter factory for over fifty years. Now it's time to build what comes next.</p>
+  <a href="/next-chapter">Join the Build →</a>
+</div>
+
+<!-- Audio -->
+<audio id="podcast-audio" preload="auto">
+  <source src="https://mcdn.podbean.com/mf/web/zhazq2/To_Their_Door_Buttery_Podcast_-_EP01a6ye3.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const SUPABASE_URL = 'https://yvnuayzslukamizrlhwb.supabase.co';
+
+// Real images from scraped content & Supabase
+const IMAGES = {
+  mcknight: `${SUPABASE_URL}/storage/v1/object/public/media/buttery/counterculture/news_bangalow-herald-50-years_John-McKnight.jpg`,
+  building: 'https://images.squarespace-cdn.com/content/v1/683fb6bf90b6482602936580/290b84f4-a84f-4690-aac5-54f3ae6aea0c/Buttery+Images-12.jpg',
+  grounds: 'https://images.squarespace-cdn.com/content/v1/683fb6bf90b6482602936580/2d96d291-0ff6-4d63-bb01-5384149d0978/Buttery+Images-63.jpg',
+  community: `${SUPABASE_URL}/storage/v1/object/public/media/buttery/therapeutic/news_bangalow-herald-50-years_Will-Buttery-768x1024.jpeg`,
+  fiftyYears: `${SUPABASE_URL}/storage/v1/object/public/media/buttery/crisis/news_bangalow-herald-50-years_Buttery-photo1.jpg`,
+  safeHaven: `${SUPABASE_URL}/storage/v1/object/public/media/buttery/crisis/partner_safe-haven-north-coast_safe-haven-3-1024x678.png`,
+  safeHaven2: `${SUPABASE_URL}/storage/v1/object/public/media/buttery/crisis/partner_safe-haven-north-coast_safe-haven-1-1024x680.png`,
+  floods: `${SUPABASE_URL}/storage/v1/object/public/media/buttery/crisis/partner_hnc-2022-floods_lismore-health-precinct-flood-response.png`,
+  annalise: `${SUPABASE_URL}/storage/v1/object/public/avatars/storytellers/annalise-mavay.jpg`,
+  frances: `${SUPABASE_URL}/storage/v1/object/public/avatars/storytellers/frances-pidcock.jpg`,
+  paulKelly: `${SUPABASE_URL}/storage/v1/object/public/avatars/storytellers/paul-kelly.jpg`,
+  extension: `${SUPABASE_URL}/storage/v1/object/public/media/buttery/crisis/partner_hnc-safe-havens-extended-2026_Safe-Havens-2026-Extension.jpg`,
+};
+
+// Documentary sequence — each beat is ~4 seconds
+const SEQUENCE = [
+  // === ACT 1: THE FACTORY (0-20s) ===
+  { t: 0, type: 'title', era: '1912', label: 'BINNA BURRA, NEW SOUTH WALES', title: 'The Butter\nFactory' },
+  { t: 5, type: 'photo', src: IMAGES.building, x: '0%', y: '0%', w: '100%', h: '100%', kenBurns: true, sepia: 0.4 },
+  { t: 6, type: 'clipping', text: 'NORCO BUTTER FACTORY OPENS', source: 'Northern Star, 1912', x: '5%', y: '15%', rot: -2, size: 'big' },
+  { t: 9, type: 'clipping', text: 'FACTORY CLOSED — PRODUCTION CENTRALISED', source: 'NORCO Board Resolution, Dec 1947', x: '55%', y: '60%', rot: 1.5 },
+  { t: 12, type: 'clearClippings' },
+
+  // === ACT 2: THE CHURN (20-40s) ===
+  { t: 14, type: 'title', era: '1973', label: 'THE AQUARIUS FESTIVAL', title: 'The Churn' },
+  { t: 19, type: 'photo', src: IMAGES.mcknight, x: '10%', y: '5%', w: '45%', h: '85%', kenBurns: true },
+  { t: 20, type: 'clipping', text: 'CHURCH ARMY OFFICER OPENS REFUGE IN OLD FACTORY', source: 'Local Press, 1973', x: '52%', y: '10%', rot: -1 },
+  { t: 23, type: 'quote', text: '"McKnight conceived the idea of a Christian ministry that would serve as a base for outreach into Nimbin, Mullumbimby, and Lismore."', cite: 'THE BUTTERY HISTORY', x: '50%', y: '55%' },
+  { t: 28, type: 'clearAll' },
+
+  // === ACT 3: THE SONG (40-60s) ===
+  { t: 30, type: 'photo', src: IMAGES.paulKelly, x: '0%', y: '0%', w: '100%', h: '100%', kenBurns: true },
+  { t: 31, type: 'lyric', text: '"He went to the Buttery"', class: 'hero-lyric', x: '8%', y: '20%' },
+  { t: 35, type: 'clearLyrics' },
+  { t: 35.5, type: 'lyric', text: '"stayed about a year"', class: 'hero-lyric', x: '8%', y: '35%' },
+  { t: 39, type: 'clearAll' },
+  { t: 40, type: 'title', era: '1987', label: 'PAUL KELLY AND THE COLOURED GIRLS', title: 'To Her Door' },
+  { t: 44, type: 'clipping', text: '#14 AUSTRALIAN SINGLES CHART', source: 'ARIA, 1987', x: '10%', y: '65%', rot: -1.5 },
+  { t: 45.5, type: 'clipping', text: 'ARIA AWARD — BEST VIDEO', source: 'Dir. Claudia Castle, 1988', x: '60%', y: '70%', rot: 2 },
+  { t: 48, type: 'clearAll' },
+
+  // === ACT 4: THE COMMUNITY (50-70s) ===
+  { t: 50, type: 'photo', src: IMAGES.grounds, x: '0%', y: '0%', w: '60%', h: '100%', kenBurns: true },
+  { t: 51, type: 'photo', src: IMAGES.community, x: '55%', y: '10%', w: '40%', h: '80%' },
+  { t: 52, type: 'lyric', text: '"Then he wrote a letter,\nsaid I want to see you"', class: 'sub-lyric', x: '8%', y: '10%' },
+  { t: 56, type: 'clearAll' },
+  { t: 57, type: 'photo', src: IMAGES.annalise, x: '5%', y: '10%', w: '30%', h: '70%' },
+  { t: 57.5, type: 'photo', src: IMAGES.frances, x: '65%', y: '10%', w: '30%', h: '70%' },
+  { t: 58, type: 'quote', text: '"People are good at heart. I\'ve never met a bad person. People are in institutions because of trauma, mental health, neurodiversity."', cite: 'ANNALISE MAVAY — REGIONAL MANAGER', x: '33%', y: '25%' },
+  { t: 64, type: 'clearAll' },
+
+  // === ACT 5: THE EVIDENCE (65-80s) ===
+  { t: 66, type: 'title', era: '50', label: 'YEARS OF EVIDENCE', title: 'She thought he\nsounded better' },
+  { t: 71, type: 'stat', number: '10,000+', label: 'RESIDENTIAL PARTICIPANTS', x: '15%', y: '30%' },
+  { t: 73, type: 'stat', number: '20,000+', label: 'COMMUNITY OUTREACH', x: '55%', y: '30%' },
+  { t: 75, type: 'stat', number: '76%', label: 'COMPLETION RATE', x: '15%', y: '65%' },
+  { t: 77, type: 'stat', number: '18,500', label: 'CRISIS COUNSELLING HOURS', x: '55%', y: '65%' },
+  { t: 80, type: 'clearAll' },
+
+  // === ACT 6: THE CRISIS (80-95s) ===
+  { t: 82, type: 'photo', src: IMAGES.floods, x: '0%', y: '0%', w: '100%', h: '100%', kenBurns: true },
+  { t: 83, type: 'clipping', text: 'CATASTROPHIC FLOODS DEVASTATE NORTHERN RIVERS', source: 'Feb–Mar 2022', x: '8%', y: '15%', rot: -1, size: 'big' },
+  { t: 87, type: 'clearClippings' },
+  { t: 88, type: 'photo', src: IMAGES.safeHaven, x: '0%', y: '0%', w: '55%', h: '100%' },
+  { t: 88, type: 'photo', src: IMAGES.safeHaven2, x: '50%', y: '0%', w: '55%', h: '100%' },
+  { t: 89, type: 'lyric', text: '"She sent him up the fare"', class: 'hero-lyric', x: '8%', y: '75%' },
+  { t: 93, type: 'clearAll' },
+
+  // === ACT 7: THE HOMECOMING (95-115s) ===
+  { t: 95, type: 'photo', src: IMAGES.fiftyYears, x: '0%', y: '0%', w: '100%', h: '100%', kenBurns: true },
+  { t: 96, type: 'clipping', text: 'THE BUTTERY: 50 YEARS OF SAVING LIVES', source: 'Bangalow Herald, Sept 2023', x: '8%', y: '10%', rot: -1, size: 'big' },
+  { t: 100, type: 'clearClippings' },
+  { t: 101, type: 'lyric', text: '"Shaking in his seat"', class: 'sub-lyric', x: '60%', y: '20%' },
+  { t: 104, type: 'clearLyrics' },
+  { t: 105, type: 'lyric', text: '"riding through the streets"', class: 'sub-lyric', x: '10%', y: '40%' },
+  { t: 108, type: 'clearLyrics' },
+  { t: 109, type: 'lyric', text: '"in a silvertop"', class: 'hero-lyric', x: '20%', y: '30%' },
+  { t: 112, type: 'clearLyrics' },
+  { t: 113, type: 'lyric', text: '"to her door"', class: 'hero-lyric', x: '25%', y: '40%' },
+  { t: 117, type: 'clearAll' },
+
+  // === FINALE ===
+  { t: 119, type: 'finale' },
+];
+
+// State
+let startTime = 0;
+let running = false;
+let audioPlaying = false;
+const active = { photos: [], clippings: [], lyrics: [], quotes: [], stats: [], titles: [] };
+let executedBeats = new Set();
+
+function startFilm() {
+  document.getElementById('opening').classList.add('gone');
+  startTime = performance.now();
+  running = true;
+
+  // Try to play podcast audio
+  const audio = document.getElementById('podcast-audio');
+  audio.volume = 0.3;
+  audio.currentTime = 30; // Start 30s in where it gets interesting
+  audio.play().then(() => { audioPlaying = true; }).catch(() => {});
+
+  requestAnimationFrame(tick);
+}
+
+function toggleAudio() {
+  const audio = document.getElementById('podcast-audio');
+  if (audioPlaying) { audio.pause(); audioPlaying = false; }
+  else { audio.play(); audioPlaying = true; }
+}
+
+function tick() {
+  if (!running) return;
+
+  const elapsed = (performance.now() - startTime) / 1000;
+  const totalDuration = 122;
+
+  // Progress bar
+  document.getElementById('progress').style.width = `${Math.min(100, (elapsed / totalDuration) * 100)}%`;
+
+  // Execute beats
+  for (const beat of SEQUENCE) {
+    const beatKey = `${beat.t}-${beat.type}`;
+    if (elapsed >= beat.t && !executedBeats.has(beatKey)) {
+      executedBeats.add(beatKey);
+      executeBeat(beat);
+    }
+  }
+
+  if (elapsed < totalDuration + 5) {
+    requestAnimationFrame(tick);
+  }
+}
+
+function executeBeat(beat) {
+  const stage = document.getElementById('stage');
+
+  switch (beat.type) {
+    case 'photo': {
+      const div = document.createElement('div');
+      div.className = `photo-layer ${beat.kenBurns ? 'ken-burns' : ''}`;
+      div.style.cssText = `left:${beat.x};top:${beat.y};width:${beat.w};height:${beat.h};`;
+      if (beat.sepia) div.style.filter = `sepia(${beat.sepia})`;
+      const img = document.createElement('img');
+      img.src = beat.src;
+      img.alt = '';
+      div.appendChild(img);
+      stage.appendChild(div);
+      requestAnimationFrame(() => div.classList.add('active'));
+      active.photos.push(div);
+      break;
+    }
+
+    case 'clipping': {
+      const div = document.createElement('div');
+      div.className = `clipping ${beat.size || ''}`;
+      div.style.cssText = `left:${beat.x};top:${beat.y};--rot:${beat.rot || 0}deg;`;
+      div.innerHTML = `<div class="headline">${beat.text}</div><div class="source">${beat.source}</div>`;
+      stage.appendChild(div);
+      setTimeout(() => div.classList.add('visible'), 50);
+      active.clippings.push(div);
+      break;
+    }
+
+    case 'lyric': {
+      const div = document.createElement('div');
+      div.className = `lyric ${beat.class || ''}`;
+      div.style.cssText = `left:${beat.x};top:${beat.y};`;
+      div.textContent = beat.text;
+      stage.appendChild(div);
+      setTimeout(() => div.classList.add('visible'), 50);
+      active.lyrics.push(div);
+      break;
+    }
+
+    case 'quote': {
+      const div = document.createElement('div');
+      div.className = 'quote-card';
+      div.style.cssText = `left:${beat.x};top:${beat.y};`;
+      div.innerHTML = `<blockquote>${beat.text}</blockquote><cite>${beat.cite}</cite>`;
+      stage.appendChild(div);
+      setTimeout(() => div.classList.add('visible'), 50);
+      active.quotes.push(div);
+      break;
+    }
+
+    case 'stat': {
+      const div = document.createElement('div');
+      div.className = 'stat-flash';
+      div.style.cssText = `left:${beat.x};top:${beat.y};`;
+      div.innerHTML = `<div class="number">${beat.number}</div><div class="label">${beat.label}</div>`;
+      stage.appendChild(div);
+      setTimeout(() => div.classList.add('visible'), 50);
+      active.stats.push(div);
+      break;
+    }
+
+    case 'title': {
+      clearCategory('titles');
+      const div = document.createElement('div');
+      div.className = 'title-card';
+      div.innerHTML = `
+        <span class="era-year">${beat.era}</span>
+        <div class="era-label">${beat.label}</div>
+        <h2 class="era-title">${beat.title.replace('\n', '<br>')}</h2>
+      `;
+      stage.appendChild(div);
+      setTimeout(() => div.classList.add('visible'), 50);
+      active.titles.push(div);
+      // Auto-clear title after 4s
+      setTimeout(() => {
+        div.style.opacity = '0';
+        setTimeout(() => div.remove(), 1500);
+      }, 4000);
+      break;
+    }
+
+    case 'clearAll':
+      clearCategory('photos');
+      clearCategory('clippings');
+      clearCategory('lyrics');
+      clearCategory('quotes');
+      clearCategory('stats');
+      clearCategory('titles');
+      break;
+
+    case 'clearClippings': clearCategory('clippings'); break;
+    case 'clearLyrics': clearCategory('lyrics'); break;
+    case 'clearPhotos': clearCategory('photos'); break;
+
+    case 'finale':
+      clearCategory('photos');
+      clearCategory('clippings');
+      clearCategory('lyrics');
+      clearCategory('quotes');
+      clearCategory('stats');
+      clearCategory('titles');
+      setTimeout(() => {
+        document.getElementById('finale').classList.add('visible');
+      }, 1500);
+      break;
+  }
+}
+
+function clearCategory(cat) {
+  for (const el of active[cat]) {
+    el.style.opacity = '0';
+    setTimeout(() => el.remove(), 1500);
+  }
+  active[cat] = [];
+}
+
+// Preload images
+Object.values(IMAGES).forEach(src => {
+  const img = new Image();
+  img.src = src;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Buttery — Design Playground</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --ui-bg: #111;
+  --ui-surface: #1a1a1a;
+  --ui-border: #2a2a2a;
+  --ui-text: #ccc;
+  --ui-muted: #777;
+  --ui-accent: #0092B9;
+}
+
+body { background: var(--ui-bg); color: var(--ui-text); font-family: -apple-system, sans-serif; font-size: 13px; display: flex; height: 100vh; overflow: hidden; }
+
+/* === CONTROLS PANEL === */
+.controls {
+  width: 320px; min-width: 320px; height: 100vh; overflow-y: auto;
+  background: var(--ui-surface); border-right: 1px solid var(--ui-border);
+  padding: 20px; display: flex; flex-direction: column; gap: 24px;
+}
+.controls::-webkit-scrollbar { width: 4px; }
+.controls::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
+
+.ctrl-group { display: flex; flex-direction: column; gap: 10px; }
+.ctrl-group h3 {
+  font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--ui-accent); margin-bottom: 2px; font-weight: 500;
+}
+.ctrl-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ctrl-row label { font-size: 11px; color: var(--ui-muted); flex-shrink: 0; }
+.ctrl-row input[type="range"] { flex: 1; accent-color: var(--ui-accent); }
+.ctrl-row .val { font-size: 10px; color: var(--ui-accent); min-width: 36px; text-align: right; font-family: monospace; }
+.ctrl-row select {
+  flex: 1; background: #222; border: 1px solid var(--ui-border); color: var(--ui-text);
+  padding: 4px 8px; font-size: 11px; border-radius: 3px;
+}
+
+/* Preset buttons */
+.presets { display: flex; gap: 6px; flex-wrap: wrap; }
+.preset-btn {
+  background: #222; border: 1px solid var(--ui-border); color: var(--ui-text);
+  padding: 5px 10px; font-size: 10px; cursor: pointer; border-radius: 3px;
+  transition: all 0.15s;
+}
+.preset-btn:hover { border-color: var(--ui-accent); color: var(--ui-accent); }
+.preset-btn.active { background: var(--ui-accent); border-color: var(--ui-accent); color: #fff; }
+
+/* Swatch row */
+.swatch-row { display: flex; gap: 4px; }
+.swatch {
+  flex: 1; height: 32px; border-radius: 3px; cursor: pointer;
+  position: relative; transition: transform 0.15s;
+}
+.swatch:hover { transform: scale(1.1); z-index: 1; }
+.swatch .tip {
+  display: none; position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%);
+  font-size: 8px; color: var(--ui-muted); white-space: nowrap; font-family: monospace;
+}
+.swatch:hover .tip { display: block; }
+
+/* Toggle */
+.toggle-row { display: flex; gap: 8px; align-items: center; }
+.toggle {
+  width: 36px; height: 20px; background: #333; border-radius: 10px;
+  position: relative; cursor: pointer; transition: background 0.2s;
+}
+.toggle.on { background: var(--ui-accent); }
+.toggle::after {
+  content: ''; position: absolute; top: 2px; left: 2px;
+  width: 16px; height: 16px; background: #fff; border-radius: 50%;
+  transition: transform 0.2s;
+}
+.toggle.on::after { transform: translateX(16px); }
+
+/* === PREVIEW AREA === */
+.preview-area {
+  flex: 1; height: 100vh; overflow-y: auto; display: flex;
+  flex-direction: column;
+}
+.preview-frame {
+  flex: 1; position: relative; overflow: hidden;
+}
+
+/* === PROMPT OUTPUT === */
+.prompt-area {
+  background: #0d0d0d; border-top: 1px solid var(--ui-border);
+  padding: 16px 24px; min-height: 80px; max-height: 150px; overflow-y: auto;
+  display: flex; gap: 12px; align-items: flex-start;
+}
+.prompt-text { flex: 1; font-size: 12px; color: var(--ui-muted); line-height: 1.6; }
+.copy-btn {
+  background: var(--ui-accent); border: none; color: #fff;
+  padding: 6px 14px; font-size: 10px; cursor: pointer; border-radius: 3px;
+  letter-spacing: 1px; text-transform: uppercase; white-space: nowrap;
+  transition: opacity 0.15s;
+}
+.copy-btn:hover { opacity: 0.85; }
+
+/* === HERO PREVIEW STYLES === */
+#hero-preview {
+  position: relative; width: 100%; height: 100%; min-height: 600px;
+  overflow: hidden; transition: background 0.5s;
+}
+#hero-preview .bg-layer {
+  position: absolute; inset: 0; background-size: cover;
+  background-position: center; transition: opacity 0.8s;
+}
+#hero-preview .overlay {
+  position: absolute; inset: 0; transition: background 0.5s;
+}
+#hero-preview .content {
+  position: relative; z-index: 10; padding: 60px; height: 100%;
+  display: flex; flex-direction: column;
+}
+#hero-preview .logo-img { height: 24px; margin-bottom: auto; }
+#hero-preview .ghost-year {
+  position: absolute; z-index: 5; font-family: 'Playfair Display', serif;
+  font-weight: 900; line-height: 0.85; transition: all 0.5s;
+}
+#hero-preview .headline {
+  font-family: 'Playfair Display', serif; font-weight: 900;
+  line-height: 0.85; letter-spacing: -3px; transition: all 0.3s;
+}
+#hero-preview .teal-line { height: 3px; background: #0092B9; transition: width 0.3s; }
+#hero-preview .subtitle {
+  font-family: 'Inter', sans-serif; font-weight: 300; line-height: 1.6;
+  transition: all 0.3s;
+}
+#hero-preview .cta-btn {
+  display: inline-block; font-family: 'Inter', sans-serif; font-weight: 500;
+  letter-spacing: 3px; text-transform: uppercase; text-decoration: none;
+  transition: all 0.3s; cursor: pointer;
+}
+/* Scrapbook elements */
+.scrap-clip {
+  position: absolute; z-index: 15; padding: 12px 16px;
+  box-shadow: 4px 5px 20px rgba(0,0,0,0.6); transition: all 0.5s;
+}
+.scrap-clip h4 { font-family: 'Special Elite', monospace; font-weight: normal; line-height: 1.2; }
+.scrap-clip .src { font-family: 'Inter', sans-serif; font-size: 8px; letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+.scrap-quote {
+  position: absolute; z-index: 15; max-width: 300px; transition: all 0.5s;
+}
+.scrap-quote blockquote {
+  font-family: 'Playfair Display', serif; font-style: italic; line-height: 1.5;
+  padding-left: 16px;
+}
+.scrap-quote cite {
+  display: block; font-family: 'Inter', sans-serif; font-style: normal;
+  font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+  margin-top: 8px; padding-left: 16px;
+}
+.scrap-polaroid {
+  position: absolute; z-index: 12; background: #F5F2E9;
+  box-shadow: 4px 6px 24px rgba(0,0,0,0.5); transition: all 0.5s;
+}
+.scrap-polaroid img { width: 100%; height: calc(100% - 28px); object-fit: cover; display: block; }
+.scrap-polaroid .cap { font-family: 'Special Elite', monospace; font-size: 9px; color: #2A252077; padding: 6px 8px; }
+.scrap-stat {
+  position: absolute; z-index: 15; text-align: center; transition: all 0.5s;
+}
+.scrap-stat .num { font-family: 'Playfair Display', serif; font-weight: 900; line-height: 1; }
+.scrap-stat .lbl { font-family: 'Inter', sans-serif; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<!-- CONTROLS -->
+<div class="controls">
+  <div>
+    <h3 style="font-size:11px;letter-spacing:4px;color:#F5F2E9;margin-bottom:4px">THE BUTTERY</h3>
+    <p style="font-size:10px;color:#555">Design Playground — Direction A</p>
+  </div>
+
+  <div class="ctrl-group">
+    <h3>Presets</h3>
+    <div class="presets">
+      <button class="preset-btn active" onclick="applyPreset('industrial')">Industrial</button>
+      <button class="preset-btn" onclick="applyPreset('cinematic')">Cinematic</button>
+      <button class="preset-btn" onclick="applyPreset('scrapbook')">Scrapbook</button>
+      <button class="preset-btn" onclick="applyPreset('minimal')">Minimal</button>
+      <button class="preset-btn" onclick="applyPreset('editorial')">Editorial</button>
+    </div>
+  </div>
+
+  <div class="ctrl-group">
+    <h3>Background Texture</h3>
+    <div class="ctrl-row">
+      <label>Texture</label>
+      <select id="ctrl-texture" onchange="s('texture',this.value);u()">
+        <option value="iron">Corrugated Iron</option>
+        <option value="paper">Aged Paper</option>
+        <option value="landscape">Northern Rivers</option>
+        <option value="timber">Solid Dark</option>
+        <option value="photo">Buttery Building</option>
+      </select>
+    </div>
+    <div class="ctrl-row">
+      <label>Overlay</label>
+      <input type="range" id="ctrl-overlay" min="0" max="100" value="70" oninput="s('overlayOpacity',+this.value);u()">
+      <span class="val" id="val-overlay">70%</span>
+    </div>
+    <div class="ctrl-row">
+      <label>Gradient Angle</label>
+      <select id="ctrl-gradDir" onchange="s('gradientDirection',this.value);u()">
+        <option value="135deg">Diagonal ↘</option>
+        <option value="to bottom">Top → Bottom</option>
+        <option value="to right">Left → Right</option>
+        <option value="to left">Right → Left</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="ctrl-group">
+    <h3>Typography</h3>
+    <div class="ctrl-row">
+      <label>Headline Size</label>
+      <input type="range" id="ctrl-headSize" min="60" max="200" value="140" oninput="s('headlineSize',+this.value);u()">
+      <span class="val" id="val-headSize">140px</span>
+    </div>
+    <div class="ctrl-row">
+      <label>Headline</label>
+      <select id="ctrl-headText" onchange="s('headlineText',this.value);u()">
+        <option value="TO THEIR\nDOOR">TO THEIR DOOR</option>
+        <option value="FIFTY YEARS OF\nCOMING HOME">FIFTY YEARS OF COMING HOME</option>
+        <option value="To Their\nDoor">To Their Door (mixed case)</option>
+        <option value="The\nButtery">The Buttery</option>
+        <option value="1973">1973</option>
+      </select>
+    </div>
+    <div class="ctrl-row">
+      <label>Subtitle</label>
+      <select id="ctrl-subtitle" onchange="s('subtitleText',this.value);u()">
+        <option value="The untold story of Australia's most\niconic rehabilitation centre">Untold story</option>
+        <option value="From a butter factory to a beacon of recovery.\nFifty years of transformation.">Butter factory to beacon</option>
+        <option value="Every recovery is a homecoming">Every recovery</option>
+        <option value="">"He went to the Buttery, stayed about a year"</option>
+      </select>
+    </div>
+    <div class="ctrl-row">
+      <label>Text Colour</label>
+      <select id="ctrl-textCol" onchange="s('textColor',this.value);u()">
+        <option value="#F5F2E9">Parchment</option>
+        <option value="#FFFFFF">White</option>
+        <option value="#F0EBD8">Aged Cream</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="ctrl-group">
+    <h3>Ghost Year</h3>
+    <div class="toggle-row">
+      <div class="toggle on" id="ctrl-ghostToggle" onclick="toggleGhost()"></div>
+      <label style="font-size:11px">Show ghost year</label>
+    </div>
+    <div class="ctrl-row">
+      <label>Year</label>
+      <select id="ctrl-ghostYear" onchange="s('ghostYear',this.value);u()">
+        <option value="1973">1973</option>
+        <option value="1912">1912</option>
+        <option value="1987">1987</option>
+        <option value="2026">2026</option>
+        <option value="50">50</option>
+      </select>
+    </div>
+    <div class="ctrl-row">
+      <label>Size</label>
+      <input type="range" id="ctrl-ghostSize" min="150" max="500" value="320" oninput="s('ghostSize',+this.value);u()">
+      <span class="val" id="val-ghostSize">320px</span>
+    </div>
+  </div>
+
+  <div class="ctrl-group">
+    <h3>Scrapbook Elements</h3>
+    <div class="toggle-row">
+      <div class="toggle" id="ctrl-clipToggle" onclick="toggle('showClipping')"></div>
+      <label style="font-size:11px">Newspaper clipping</label>
+    </div>
+    <div class="toggle-row">
+      <div class="toggle" id="ctrl-quoteToggle" onclick="toggle('showQuote')"></div>
+      <label style="font-size:11px">Voice quote</label>
+    </div>
+    <div class="toggle-row">
+      <div class="toggle" id="ctrl-polaroidToggle" onclick="toggle('showPolaroid')"></div>
+      <label style="font-size:11px">Polaroid photo</label>
+    </div>
+    <div class="toggle-row">
+      <div class="toggle" id="ctrl-statToggle" onclick="toggle('showStat')"></div>
+      <label style="font-size:11px">Stat flash</label>
+    </div>
+    <div class="toggle-row">
+      <div class="toggle" id="ctrl-lyricToggle" onclick="toggle('showLyric')"></div>
+      <label style="font-size:11px">Lyric overlay</label>
+    </div>
+  </div>
+
+  <div class="ctrl-group">
+    <h3>CTA Button</h3>
+    <div class="ctrl-row">
+      <label>Style</label>
+      <select id="ctrl-ctaStyle" onchange="s('ctaStyle',this.value);u()">
+        <option value="solid">Solid Teal</option>
+        <option value="outline">Outline</option>
+        <option value="ghost">Ghost</option>
+        <option value="none">Hidden</option>
+      </select>
+    </div>
+    <div class="ctrl-row">
+      <label>Text</label>
+      <select id="ctrl-ctaText" onchange="s('ctaText',this.value);u()">
+        <option value="ENTER THE STORY">Enter the Story</option>
+        <option value="BEGIN THE JOURNEY">Begin the Journey</option>
+        <option value="EXPLORE">Explore</option>
+        <option value="PLAY">Play</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="ctrl-group">
+    <h3>Colour Palette</h3>
+    <div class="swatch-row">
+      <div class="swatch" style="background:#0092B9"><span class="tip">#0092B9</span></div>
+      <div class="swatch" style="background:#F5F2E9"><span class="tip">#F5F2E9</span></div>
+      <div class="swatch" style="background:#1C1A19;border:1px solid #333"><span class="tip">#1C1A19</span></div>
+      <div class="swatch" style="background:#2D2926"><span class="tip">#2D2926</span></div>
+      <div class="swatch" style="background:#7D6B3D"><span class="tip">#7D6B3D</span></div>
+      <div class="swatch" style="background:#8B7355"><span class="tip">#8B7355</span></div>
+    </div>
+    <div class="ctrl-row">
+      <label>Accent</label>
+      <select id="ctrl-accent" onchange="s('accent',this.value);u()">
+        <option value="#0092B9">Teal</option>
+        <option value="#7D6B3D">Heritage Gold</option>
+        <option value="#8B7355">Rust</option>
+        <option value="#C4A35A">Gold</option>
+        <option value="#F5F2E9">Parchment</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="ctrl-group">
+    <h3>Layout</h3>
+    <div class="ctrl-row">
+      <label>Content Position</label>
+      <select id="ctrl-contentPos" onchange="s('contentPos',this.value);u()">
+        <option value="bottom-left">Bottom Left</option>
+        <option value="center">Centre</option>
+        <option value="bottom-center">Bottom Centre</option>
+        <option value="top-left">Top Left</option>
+      </select>
+    </div>
+    <div class="ctrl-row">
+      <label>Teal Line Width</label>
+      <input type="range" id="ctrl-lineWidth" min="0" max="200" value="60" oninput="s('lineWidth',+this.value);u()">
+      <span class="val" id="val-lineWidth">60px</span>
+    </div>
+  </div>
+</div>
+
+<!-- PREVIEW -->
+<div class="preview-area">
+  <div class="preview-frame">
+    <div id="hero-preview">
+      <div class="bg-layer" id="bg-layer"></div>
+      <div class="overlay" id="overlay-layer"></div>
+      <div class="ghost-year" id="ghost-year">1973</div>
+      <div class="content" id="hero-content">
+        <img class="logo-img" src="/brand/logo-white.png" alt="The Buttery">
+        <div id="hero-bottom" style="margin-top:auto">
+          <div class="teal-line" id="teal-line"></div>
+          <h1 class="headline" id="headline"></h1>
+          <p class="subtitle" id="subtitle-text"></p>
+          <div class="cta-btn" id="cta-btn"></div>
+        </div>
+      </div>
+      <!-- Scrapbook elements -->
+      <div class="scrap-clip" id="scrap-clip" style="display:none;right:80px;top:120px;transform:rotate(-3deg);background:#F0EBD8">
+        <h4 style="color:#2A2520;font-size:15px">BUTTERY: 50 YEARS<br>OF SAVING LIVES</h4>
+        <div class="src" style="color:#2A252066">Bangalow Herald, Sept 2023</div>
+      </div>
+      <div class="scrap-clip" id="scrap-clip2" style="display:none;right:320px;bottom:80px;transform:rotate(4deg);background:#F0EBD8">
+        <h4 style="color:#2A2520;font-size:12px">CHURCH ARMY OFFICER<br>OPENS REFUGE IN<br>OLD FACTORY</h4>
+        <div class="src" style="color:#2A252066">Northern Rivers, 1973</div>
+      </div>
+      <div class="scrap-quote" id="scrap-quote" style="display:none;right:80px;bottom:200px">
+        <blockquote style="border-left:3px solid #0092B9">"People are good at heart. I've never met a bad person."</blockquote>
+        <cite style="color:#0092B9">Annalise Mavay</cite>
+      </div>
+      <div class="scrap-polaroid" id="scrap-polaroid" style="display:none;right:100px;top:60px;width:200px;height:180px;padding:6px 6px 28px;transform:rotate(3deg)">
+        <img src="https://yvnuayzslukamizrlhwb.supabase.co/storage/v1/object/public/avatars/storytellers/paul-kelly.jpg" alt="Paul Kelly">
+        <div class="cap">Paul Kelly, 1987</div>
+      </div>
+      <div class="scrap-stat" id="scrap-stat" style="display:none;right:120px;top:50%">
+        <div class="num" style="font-size:72px;color:#0092B9">10,000+</div>
+        <div class="lbl" style="color:#F5F2E9AA">Residential Participants</div>
+      </div>
+      <div id="scrap-lyric" style="display:none;position:absolute;z-index:15;right:80px;bottom:100px">
+        <p style="font-family:'Playfair Display',serif;font-size:32px;font-style:italic;font-weight:700;color:#F5F2E9CC;text-shadow:0 2px 30px rgba(0,0,0,0.8)">"stayed about a year"</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Prompt output -->
+  <div class="prompt-area">
+    <div class="prompt-text" id="prompt-output"></div>
+    <button class="copy-btn" onclick="copyPrompt()">Copy</button>
+  </div>
+</div>
+
+<script>
+const TEXTURES = {
+  iron: '/brand/texture-iron.png',
+  paper: '/brand/texture-paper.png',
+  landscape: '/brand/hero-landscape.png',
+  timber: 'none',
+  photo: 'https://images.squarespace-cdn.com/content/v1/683fb6bf90b6482602936580/290b84f4-a84f-4690-aac5-54f3ae6aea0c/Buttery+Images-12.jpg',
+};
+
+const DEFAULTS = {
+  texture: 'iron', overlayOpacity: 70, gradientDirection: '135deg',
+  headlineSize: 140, headlineText: 'TO THEIR\nDOOR',
+  subtitleText: "The untold story of Australia's most\niconic rehabilitation centre",
+  textColor: '#F5F2E9', ghostShow: true, ghostYear: '1973', ghostSize: 320,
+  showClipping: false, showQuote: false, showPolaroid: false, showStat: false, showLyric: false,
+  ctaStyle: 'solid', ctaText: 'ENTER THE STORY', accent: '#0092B9',
+  contentPos: 'bottom-left', lineWidth: 60,
+};
+
+const PRESETS = {
+  industrial: { ...DEFAULTS },
+  cinematic: {
+    ...DEFAULTS, texture: 'landscape', overlayOpacity: 60, gradientDirection: 'to right',
+    headlineSize: 80, headlineText: 'Fifty years of\ncoming home',
+    subtitleText: '"He went to the Buttery, stayed about a year"',
+    ghostShow: false, ctaStyle: 'outline', ctaText: 'BEGIN THE JOURNEY',
+    showLyric: true, accent: '#0092B9',
+  },
+  scrapbook: {
+    ...DEFAULTS, texture: 'timber', overlayOpacity: 95,
+    headlineSize: 120, headlineText: 'To Their\nDoor',
+    subtitleText: 'Every photo. Every voice. Every clipping.\nThe living history of The Buttery.',
+    showClipping: true, showPolaroid: true, showLyric: true,
+    ghostYear: '1973', ghostSize: 400, accent: '#0092B9',
+  },
+  minimal: {
+    ...DEFAULTS, texture: 'timber', overlayOpacity: 100, gradientDirection: 'to bottom',
+    headlineSize: 100, headlineText: 'The\nButtery',
+    subtitleText: 'Every recovery is a homecoming',
+    ghostShow: false, ctaStyle: 'ghost', ctaText: 'EXPLORE',
+    lineWidth: 0, accent: '#F5F2E9',
+  },
+  editorial: {
+    ...DEFAULTS, texture: 'photo', overlayOpacity: 55, gradientDirection: 'to bottom',
+    headlineSize: 120, headlineText: 'FIFTY YEARS OF\nCOMING HOME',
+    subtitleText: 'From a butter factory to a beacon of recovery.\nFifty years of transformation.',
+    ghostYear: '50', ghostSize: 400, showQuote: true,
+    ctaStyle: 'solid', accent: '#7D6B3D',
+  },
+};
+
+let state = { ...DEFAULTS };
+
+function s(key, val) { state[key] = val; }
+
+function toggle(key) {
+  state[key] = !state[key];
+  const el = document.getElementById('ctrl-' + key.replace('show','').toLowerCase() + 'Toggle');
+  if (el) el.classList.toggle('on', state[key]);
+  u();
+}
+
+function toggleGhost() {
+  state.ghostShow = !state.ghostShow;
+  document.getElementById('ctrl-ghostToggle').classList.toggle('on', state.ghostShow);
+  u();
+}
+
+function applyPreset(name) {
+  state = { ...PRESETS[name] };
+  syncControls();
+  u();
+  document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('active', b.textContent.toLowerCase() === name));
+}
+
+function syncControls() {
+  document.getElementById('ctrl-texture').value = state.texture;
+  document.getElementById('ctrl-overlay').value = state.overlayOpacity;
+  document.getElementById('ctrl-gradDir').value = state.gradientDirection;
+  document.getElementById('ctrl-headSize').value = state.headlineSize;
+  document.getElementById('ctrl-textCol').value = state.textColor;
+  document.getElementById('ctrl-ghostYear').value = state.ghostYear;
+  document.getElementById('ctrl-ghostSize').value = state.ghostSize;
+  document.getElementById('ctrl-ghostToggle').classList.toggle('on', state.ghostShow);
+  document.getElementById('ctrl-ctaStyle').value = state.ctaStyle;
+  document.getElementById('ctrl-ctaText').value = state.ctaText;
+  document.getElementById('ctrl-accent').value = state.accent;
+  document.getElementById('ctrl-contentPos').value = state.contentPos;
+  document.getElementById('ctrl-lineWidth').value = state.lineWidth;
+  ['Clipping','Quote','Polaroid','Stat','Lyric'].forEach(n => {
+    const el = document.getElementById('ctrl-' + n.toLowerCase() + 'Toggle');
+    if (el) el.classList.toggle('on', state['show' + n]);
+  });
+}
+
+function u() {
+  // Update value displays
+  document.getElementById('val-overlay').textContent = state.overlayOpacity + '%';
+  document.getElementById('val-headSize').textContent = state.headlineSize + 'px';
+  document.getElementById('val-ghostSize').textContent = state.ghostSize + 'px';
+  document.getElementById('val-lineWidth').textContent = state.lineWidth + 'px';
+
+  // Background
+  const bgLayer = document.getElementById('bg-layer');
+  if (state.texture === 'timber') {
+    bgLayer.style.backgroundImage = 'none';
+    bgLayer.style.background = '#0A0A09';
+  } else {
+    bgLayer.style.backgroundImage = `url(${TEXTURES[state.texture]})`;
+  }
+
+  // Overlay
+  const ov = state.overlayOpacity / 100;
+  document.getElementById('overlay-layer').style.background =
+    `linear-gradient(${state.gradientDirection}, rgba(10,10,9,${ov}) 0%, rgba(10,10,9,${ov * 0.6}) 50%, rgba(10,10,9,${ov * 0.3}) 100%)`;
+
+  // Ghost year
+  const ghost = document.getElementById('ghost-year');
+  ghost.style.display = state.ghostShow ? 'block' : 'none';
+  ghost.textContent = state.ghostYear;
+  ghost.style.fontSize = state.ghostSize + 'px';
+  ghost.style.color = state.textColor + '08';
+  ghost.style.right = '40px';
+  ghost.style.top = '-40px';
+
+  // Headline
+  const hl = document.getElementById('headline');
+  hl.innerHTML = state.headlineText.replace(/\n/g, '<br>');
+  hl.style.fontSize = state.headlineSize + 'px';
+  hl.style.color = state.textColor;
+  hl.style.marginBottom = '24px';
+
+  // Subtitle
+  const sub = document.getElementById('subtitle-text');
+  sub.innerHTML = state.subtitleText.replace(/\n/g, '<br>');
+  sub.style.color = state.textColor + 'AA';
+  sub.style.fontSize = state.headlineSize < 100 ? '16px' : '17px';
+  sub.style.marginBottom = '24px';
+
+  // Teal line
+  const tl = document.getElementById('teal-line');
+  tl.style.width = state.lineWidth + 'px';
+  tl.style.background = state.accent;
+  tl.style.marginBottom = state.lineWidth > 0 ? '20px' : '0';
+  tl.style.display = state.lineWidth > 0 ? 'block' : 'none';
+
+  // CTA
+  const cta = document.getElementById('cta-btn');
+  cta.textContent = state.ctaText;
+  cta.style.fontSize = '11px';
+  cta.style.padding = '14px 32px';
+  if (state.ctaStyle === 'solid') {
+    cta.style.background = state.accent;
+    cta.style.color = state.accent === '#F5F2E9' ? '#1C1A19' : '#F5F2E9';
+    cta.style.border = 'none';
+    cta.style.display = 'inline-block';
+  } else if (state.ctaStyle === 'outline') {
+    cta.style.background = 'transparent';
+    cta.style.color = state.textColor;
+    cta.style.border = `1px solid ${state.textColor}44`;
+    cta.style.display = 'inline-block';
+  } else if (state.ctaStyle === 'ghost') {
+    cta.style.background = 'transparent';
+    cta.style.color = state.textColor + '88';
+    cta.style.border = 'none';
+    cta.style.display = 'inline-block';
+    cta.style.padding = '14px 0';
+  } else {
+    cta.style.display = 'none';
+  }
+
+  // Content position
+  const content = document.getElementById('hero-content');
+  const bottom = document.getElementById('hero-bottom');
+  content.style.justifyContent = state.contentPos.includes('top') ? 'flex-start' : 'flex-end';
+  content.style.alignItems = state.contentPos.includes('center') ? 'center' : 'flex-start';
+  content.style.textAlign = state.contentPos.includes('center') ? 'center' : 'left';
+  bottom.style.alignItems = state.contentPos.includes('center') ? 'center' : 'flex-start';
+  bottom.style.display = 'flex';
+  bottom.style.flexDirection = 'column';
+
+  // Scrapbook elements
+  document.getElementById('scrap-clip').style.display = state.showClipping ? 'block' : 'none';
+  document.getElementById('scrap-clip2').style.display = state.showClipping ? 'block' : 'none';
+  document.getElementById('scrap-quote').style.display = state.showQuote ? 'block' : 'none';
+  document.getElementById('scrap-polaroid').style.display = state.showPolaroid ? 'block' : 'none';
+  document.getElementById('scrap-stat').style.display = state.showStat ? 'block' : 'none';
+  document.getElementById('scrap-lyric').style.display = state.showLyric ? 'block' : 'none';
+
+  // Quote accent
+  document.querySelector('.scrap-quote blockquote').style.borderLeftColor = state.accent;
+  document.querySelector('.scrap-quote blockquote').style.color = state.textColor;
+  document.querySelector('.scrap-quote cite').style.color = state.accent;
+  document.querySelector('.scrap-stat .num').style.color = state.accent;
+
+  updatePrompt();
+}
+
+function updatePrompt() {
+  const parts = [];
+  parts.push(`Direction: ${state.texture === 'iron' ? 'Industrial Heritage' : state.texture === 'landscape' ? 'Cinematic Landscape' : state.texture === 'photo' ? 'Editorial Photography' : state.texture === 'paper' ? 'Aged Archive' : 'Dark Minimal'}`);
+
+  if (state.headlineSize !== DEFAULTS.headlineSize) parts.push(`headline at ${state.headlineSize}px`);
+  parts.push(`headline reads "${state.headlineText.replace(/\n/g, ' ')}"`);
+
+  if (state.ghostShow) parts.push(`ghost "${state.ghostYear}" at ${state.ghostSize}px behind the headline`);
+  if (state.accent !== '#0092B9') parts.push(`accent colour ${state.accent}`);
+  if (state.overlayOpacity !== 70) parts.push(`overlay at ${state.overlayOpacity}%`);
+
+  const elements = [];
+  if (state.showClipping) elements.push('newspaper clippings');
+  if (state.showQuote) elements.push('voice quote');
+  if (state.showPolaroid) elements.push('polaroid photo');
+  if (state.showStat) elements.push('stat flash');
+  if (state.showLyric) elements.push('lyric overlay');
+  if (elements.length) parts.push(`scrapbook elements: ${elements.join(', ')}`);
+
+  if (state.ctaStyle !== 'solid') parts.push(`${state.ctaStyle} CTA button`);
+
+  document.getElementById('prompt-output').textContent =
+    `Build The Buttery hero with ${parts.join('. ')}. Subtitle: "${state.subtitleText.replace(/\n/g, ' ')}". CTA: "${state.ctaText}".`;
+}
+
+function copyPrompt() {
+  navigator.clipboard.writeText(document.getElementById('prompt-output').textContent);
+  const btn = document.querySelector('.copy-btn');
+  btn.textContent = 'Copied!';
+  setTimeout(() => btn.textContent = 'Copy', 1500);
+}
+
+// Init
+u();
+</script>
+</body>
+</html>

@@ -1,26 +1,83 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --buttery-parchment: #F5F2E9;
+  --buttery-black: #1C1A19;
+  --buttery-charcoal: #2D2926;
+  --buttery-grey: #5E5954;
+  --buttery-teal: #0092B9;
+  --buttery-teal-dark: #007A9A;
+  --buttery-cream: #FAF8F3;
+  --buttery-warm-white: #FEFDFB;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-parchment: var(--buttery-parchment);
+  --color-charcoal: var(--buttery-charcoal);
+  --color-buttery-black: var(--buttery-black);
+  --color-buttery-grey: var(--buttery-grey);
+  --color-teal: var(--buttery-teal);
+  --color-teal-dark: var(--buttery-teal-dark);
+  --color-cream: var(--buttery-cream);
+  --color-warm-white: var(--buttery-warm-white);
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--buttery-parchment);
+  color: var(--buttery-black);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--buttery-teal);
+  color: white;
+}
+
+/* Scroll-driven fade-in */
+.fade-in-section {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.fade-in-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Timeline connector line */
+.timeline-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--buttery-teal) 10%,
+    var(--buttery-teal) 90%,
+    transparent
+  );
+}
+
+/* Era visual textures */
+.era-industrial {
+  filter: sepia(0.4) contrast(1.1);
+}
+.era-counterculture {
+  filter: saturate(1.3) contrast(0.95);
+}
+.era-modern {
+  filter: none;
+}
+.era-future {
+  filter: brightness(1.05);
 }
